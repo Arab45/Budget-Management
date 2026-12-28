@@ -21,7 +21,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import jakarta.servlet.http.HttpServletResponse;
 
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -53,6 +52,7 @@ public class SecurityConfig {
 
             // Keeps CSRF protection enabled; unsafe requests must include a valid CSRF token.
             .csrf(Customizer.withDefaults())
+    
 
             // Persists and restores authentication using the configured HTTP session repository.
             .securityContext(context -> context
