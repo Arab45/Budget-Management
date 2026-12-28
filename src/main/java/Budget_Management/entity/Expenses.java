@@ -17,7 +17,7 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "Expenses")
+@Table(name = "expenses")
 public class Expenses {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

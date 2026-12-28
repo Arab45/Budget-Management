@@ -1,0 +1,96 @@
+package Budget_Management.entity;
+
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+
+public class Budgets {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user_id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category_id;
+
+    @Column(name = "limit_amount", nullable = false, precision = 12, scale = 2)
+    private double limit_amount;
+
+    @Column(name = "month", nullable = false)
+    private LocalDate month;
+
+    @Column(name = "rollover")
+    private boolean rollover = false;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
+
+    public Budgets() {
+    }
+
+    // constructor
+    public Budgets(User user_id, String source, double limit_amount, LocalDate month, boolean rollover) {
+        this.user_id = user_id;
+        this.limit_amount = limit_amount;
+        this.month = month;
+        this.rollover = rollover;
+    }
+
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = OffsetDateTime.now();
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public User getUser() {
+        return user_id;
+    }
+
+    public void setUser(User user_id) {
+        this.user_id = user_id;
+    }
+
+    public double getlimitAmount() {
+        return limit_amount;
+    }
+
+    public void setlimitAmount(double limit_amount) {
+        this.limit_amount = limit_amount;
+    }
+
+    public LocalDate getMonth() {
+        return month;
+    }
+
+    public void setMonth(LocalDate month) {
+        this.month = month;
+    }
+
+    public boolean getRollover() {
+        return rollover;
+    }
+
+    public void setRollover(boolean rollover) {
+        this.rollover = rollover;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
