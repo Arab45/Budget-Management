@@ -25,7 +25,7 @@ public class User {
     @Column(nullable = false)
     private String password;
     @Column(nullable = true)
-    private String bio;
+    private String currency;
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
@@ -33,10 +33,11 @@ public class User {
     public User() {
     };
 
-    public User(String name, String email, String phoneNumber, String password) {
+    public User(String name, String email, String phoneNumber, String currency, String password) {
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
+        this.currency = currency;
         this.password = password;
         this.createdAt = LocalDateTime.now();
     }
@@ -88,12 +89,12 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getBio() {
-        return bio;
+    public String getCurrency() {
+        return currency;
     }
 
-    public void setBio(String bio) {
-        this.bio = bio;
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
     public LocalDateTime getCreatedAt() {

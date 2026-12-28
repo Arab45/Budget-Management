@@ -36,8 +36,9 @@ public class AuthService {
 
         User user = new User(
             request.name(),
-            email,
+            email, 
             request.phoneNumber(),
+            request.currency(),
             encodedPassword
         );
 

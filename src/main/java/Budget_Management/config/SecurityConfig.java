@@ -26,7 +26,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @EnableWebSecurity
 public class SecurityConfig {
 
-
+    // Exposes Spring Security's configured authentication manager for the login controller.
     @Bean
     public AuthenticationManager authenticationManager(
         AuthenticationConfiguration configuration
@@ -34,11 +34,13 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
+    // Stores the authenticated security context in the user's HTTP session.
     @Bean
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
     }
 
+    // Defines which requests are public, protected, and how authentication is handled.
     @Bean
     public SecurityFilterChain securityFilterChain(
         HttpSecurity http,
@@ -46,18 +48,23 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+            // Applies the CORS rules supplied by corsConfigurationSource().
             .cors(Customizer.withDefaults())
 
+            // Keeps CSRF protection enabled; unsafe requests must include a valid CSRF token.
             .csrf(Customizer.withDefaults())
 
+            // Persists and restores authentication using the configured HTTP session repository.
             .securityContext(context -> context
                 .securityContextRepository(securityContextRepository)
             )
 
+            // Creates a session only when the request needs one.
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
             )
 
+            // Allows registration, login, and CSRF-token retrieval without prior authentication.
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/api/auth/register",
@@ -67,10 +74,13 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
 
+            // Uses the custom JSON login endpoint instead of Spring's form-login page.
             .formLogin(form -> form.disable())
 
+            // Disables HTTP Basic authentication; this API uses session-based authentication.
             .httpBasic(basic -> basic.disable())
 
+            // Configures logout to invalidate the session and return HTTP 204 on success.
             .logout(logout -> logout
                 .logoutUrl("/api/auth/logout")
                 .invalidateHttpSession(true)
@@ -81,6 +91,7 @@ public class SecurityConfig {
                 )
             )
 
+            // Returns API-friendly 401/403 responses instead of redirecting to a login page.
             .exceptionHandling(exception -> exception
                 .authenticationEntryPoint((request, response, authException) ->
                     response.sendError(
@@ -99,54 +110,45 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // Defines which browser frontend can make cross-origin requests to this API.
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
+        // Creates the CORS policy for this application.
         CorsConfiguration configuration = new CorsConfiguration();
 
+        // Allows requests from the local frontend origin.
         configuration.setAllowedOrigins(
             List.of("http://localhost:5173")
         );
 
+        // Allows the HTTP methods the frontend may use.
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         );
 
+        // Allows JSON requests and the header used to submit CSRF tokens.
         configuration.setAllowedHeaders(
             List.of("Content-Type", "X-CSRF-TOKEN")
         );
 
+        // Allows the browser to send session cookies with cross-origin requests.
         configuration.setAllowCredentials(true);
 
+        // Creates the URL-to-CORS-policy registry.
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
 
+        // Applies this CORS policy to every API path.
         source.registerCorsConfiguration("/**", configuration);
 
         return source;
     }
 
+    // Supplies the password hashing strategy used when storing and checking passwords.
     @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
-
-@Bean
-public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-
-    http
-        .authorizeHttpRequests(auth ->
-            auth.requestMatchers(
-                "/api/auth/register",
-                "/api/auth/login",
-                "/api/auth/csrf"
-            ).permitAll()
-            .anyRequest().authenticated()
-        )
-        .formLogin(Customizer.withDefaults())
-        .logout(Customizer.withDefaults());
-
-    return http.build();
-}
 }
 
