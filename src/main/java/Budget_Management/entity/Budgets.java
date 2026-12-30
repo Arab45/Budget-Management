@@ -35,7 +35,7 @@ public class Budgets {
     @Column(name = "rollover")
     private boolean rollover = false;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "createdAt", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
     public Budgets() {

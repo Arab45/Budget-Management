@@ -40,7 +40,7 @@ public class Expenses {
     @Column(length = 255, nullable = true)
     private String note;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "createdAt", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
     public Expenses() {

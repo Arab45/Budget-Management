@@ -1,6 +1,5 @@
 package Budget_Management.entity;
 
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -30,6 +29,14 @@ public class Category {
 
     @Column(nullable = false, length = 50)
     private String name;
+
+    public enum CategoryType {
+        INCOME,
+        EXPENSE
+    }
+
+    @Column(nullable = false, length = 20)
+    private CategoryType type;
 
     @Column(name = "createdAt", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
