@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -33,11 +34,11 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    // Stores the authenticated security context in the user's HTTP session.
-    @Bean
-    public SecurityContextRepository securityContextRepository() {
-        return new HttpSessionSecurityContextRepository();
-    }
+    // // Stores the authenticated security context in the user's HTTP session.
+    // @Bean
+    // public SecurityContextRepository securityContextRepository() {
+    //     return new HttpSessionSecurityContextRepository();
+    // }
 
     // Defines which requests are public, protected, and how authentication is handled.
     @Bean
@@ -51,13 +52,13 @@ public class SecurityConfig {
             .cors(Customizer.withDefaults())
 
             // Keeps CSRF protection enabled; unsafe requests must include a valid CSRF token.
-            .csrf(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
     
 
-            // Persists and restores authentication using the configured HTTP session repository.
-            .securityContext(context -> context
-                .securityContextRepository(securityContextRepository)
-            )
+            // // Persists and restores authentication using the configured HTTP session repository.
+            // .securityContext(context -> context
+            //     .securityContextRepository(securityContextRepository)
+            // )
 
             // Creates a session only when the request needs one.
             .sessionManagement(session -> session
@@ -67,7 +68,7 @@ public class SecurityConfig {
             // Allows registration, login, and CSRF-token retrieval without prior authentication.
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/api/auth/register",
+                 "/api/auth/register",
                     "/api/auth/login",
                     "/api/auth/csrf"
                 ).permitAll()
@@ -80,28 +81,33 @@ public class SecurityConfig {
             // Disables HTTP Basic authentication; this API uses session-based authentication.
             .httpBasic(basic -> basic.disable())
 
-            // Configures logout to invalidate the session and return HTTP 204 on success.
-            .logout(logout -> logout
-                .logoutUrl("/api/auth/logout")
-                .invalidateHttpSession(true)
-                .clearAuthentication(true)
-                .deleteCookies("JSESSIONID")
-                .logoutSuccessHandler((request, response, authentication) ->
-                    response.setStatus(HttpServletResponse.SC_NO_CONTENT)
-                )
+            .oauth2ResourceServer(oauth2 -> oauth2
+                .jwt(Customizer.withDefaults())
             )
+
+
+            // // Configures logout to invalidate the session and return HTTP 204 on success.
+            // .logout(logout -> logout
+            //     .logoutUrl("/api/auth/logout")
+            //     .invalidateHttpSession(true)
+            //     .clearAuthentication(true)
+            //     .deleteCookies("JSESSIONID")
+            //     .logoutSuccessHandler((request, response, authentication) ->
+            //         response.setStatus(HttpServletResponse.SC_NO_CONTENT)
+            //     )
+            // )
 
             // Returns API-friendly 401/403 responses instead of redirecting to a login page.
             .exceptionHandling(exception -> exception
                 .authenticationEntryPoint((request, response, authException) ->
                     response.sendError(
-                        HttpServletResponse.SC_UNAUTHORIZED,
+                        HttpStatus.UNAUTHORIZED.value(),
                         "Authentication required"
                     )
                 )
                 .accessDeniedHandler((request, response, accessDeniedException) ->
                     response.sendError(
-                        HttpServletResponse.SC_FORBIDDEN,
+                        HttpStatus.FORBIDDEN.value(),
                         "Access denied"
                     )
                 )
@@ -129,11 +135,11 @@ public class SecurityConfig {
 
         // Allows JSON requests and the header used to submit CSRF tokens.
         configuration.setAllowedHeaders(
-            List.of("Content-Type", "X-CSRF-TOKEN")
+            List.of("Content-Type", "Authorization")
         );
 
-        // Allows the browser to send session cookies with cross-origin requests.
-        configuration.setAllowCredentials(true);
+        // No cross-origin cookies are needed for Bearer authentication.
+        configuration.setAllowCredentials(false);
 
         // Creates the URL-to-CORS-policy registry.
         UrlBasedCorsConfigurationSource source =

@@ -55,6 +55,7 @@ public class Expenses {
         this.note = note;
     }
 
+
     @PrePersist
     public void prePersist() {
         this.createdAt = OffsetDateTime.now();
