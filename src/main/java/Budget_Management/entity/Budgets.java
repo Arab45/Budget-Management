@@ -1,10 +1,12 @@
 package Budget_Management.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,7 +14,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "budgets")
 public class Budgets {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -27,7 +32,7 @@ public class Budgets {
     private Category category_id;
 
     @Column(name = "limit_amount", nullable = false, precision = 12, scale = 2)
-    private double limit_amount;
+    private BigDecimal limit_amount;
 
     @Column(name = "month", nullable = false)
     private LocalDate month;
@@ -42,7 +47,7 @@ public class Budgets {
     }
 
     // constructor
-    public Budgets(User user_id, String source, double limit_amount, LocalDate month, boolean rollover) {
+    public Budgets(User user_id, String source, BigDecimal limit_amount, LocalDate month, boolean rollover) {
         this.user_id = user_id;
         this.limit_amount = limit_amount;
         this.month = month;
@@ -66,11 +71,11 @@ public class Budgets {
         this.user_id = user_id;
     }
 
-    public double getlimitAmount() {
+    public BigDecimal getlimitAmount() {
         return limit_amount;
     }
 
-    public void setlimitAmount(double limit_amount) {
+    public void setlimitAmount(BigDecimal limit_amount) {
         this.limit_amount = limit_amount;
     }
 

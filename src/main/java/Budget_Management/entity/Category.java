@@ -22,9 +22,8 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    @Column(nullable = false)
     private User user_id;
 
     @Column(nullable = false, length = 50)
@@ -74,6 +73,14 @@ public class Category {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setType(CategoryType type) {
+        this.type = type;
+    }
+
+    public CategoryType getType() {
+        return type;
     }
 
     public OffsetDateTime getCreatedAt() {

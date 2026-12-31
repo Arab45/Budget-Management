@@ -32,7 +32,7 @@ public class Expenses {
     private Category category_id;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private double amount;
+    private BigDecimal amount;
 
     @Column(name = "spent_on", nullable = false)
     private LocalDate spent_on;
@@ -47,7 +47,7 @@ public class Expenses {
     }
 
     // constructor
-    public Expenses(User user_id, Category category_id, double amount, LocalDate spent_on, String note) {
+    public Expenses(User user_id, Category category_id, BigDecimal amount, LocalDate spent_on, String note) {
         this.user_id = user_id;
         this.category_id = category_id;
         this.amount = amount;
@@ -81,11 +81,11 @@ public class Expenses {
         this.category_id = category_id;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 

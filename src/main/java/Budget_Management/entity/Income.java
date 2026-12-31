@@ -1,5 +1,6 @@
 package Budget_Management.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -30,7 +31,7 @@ public class Income {
     private String source;
 
     @Column(name = "amount", nullable = false, precision = 12, scale = 2)
-    private double amount;
+    private BigDecimal amount;
 
     @Column(name = "received_on", nullable = false)
     private LocalDate received_on;
@@ -42,7 +43,7 @@ public class Income {
     }
 
     // constructor
-    public Income(User user_id, String source, double amount, LocalDate received_on) {
+    public Income(User user_id, String source, BigDecimal amount, LocalDate received_on) {
         this.user_id = user_id;
         this.amount = amount;
         this.source = source;
@@ -66,11 +67,11 @@ public class Income {
         this.user_id = user_id;
     }
 
-    public double getAmount() {
+    public BigDecimal getAmount() {
         return amount;
     }
 
-    public void setAmount(double amount) {
+    public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
 
