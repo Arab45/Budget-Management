@@ -23,13 +23,13 @@ public class Expenses {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user_id;
+@ManyToOne
+@JoinColumn(name = "user_id")
+private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
-    private Category category_id;
+@ManyToOne
+@JoinColumn(name = "category_id")
+private Category category;
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
@@ -47,9 +47,9 @@ public class Expenses {
     }
 
     // constructor
-    public Expenses(User user_id, Category category_id, BigDecimal amount, LocalDate spent_on, String note) {
-        this.user_id = user_id;
-        this.category_id = category_id;
+    public Expenses(User user, Category category, BigDecimal amount, LocalDate spent_on, String note) {
+        this.user = user;
+        this.category = category;
         this.amount = amount;
         this.spent_on = spent_on;
         this.note = note;
@@ -67,19 +67,19 @@ public class Expenses {
     }
 
     public User getUser() {
-        return user_id;
+        return user;
     }
 
-    public void setUser(User user_id) {
-        this.user_id = user_id;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public Category getCategory() {
-        return category_id;
+        return category;
     }
 
-    public void setCategory(Category category_id) {
-        this.category_id = category_id;
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public BigDecimal getAmount() {
@@ -94,8 +94,8 @@ public class Expenses {
         return spent_on;
     }
 
-    public void setSpentOn(LocalDate spentOn) {
-        this.spent_on = spentOn;
+    public void setSpentOn(LocalDate spent_on) {
+        this.spent_on = spent_on;
     }
 
     public String getNote() {

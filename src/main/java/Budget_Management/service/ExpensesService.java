@@ -1,5 +1,12 @@
 package Budget_Management.service;
 
+import java.util.UUID;
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+
+
 import Budget_Management.dto.ExpensesRequest;
 import Budget_Management.entity.Category;
 import Budget_Management.entity.Expenses;
@@ -38,9 +45,71 @@ public Expenses createExpense(ExpensesRequest request) {
     return expensesRepository.save(expenses);
 }
 
-    // public ExpensesRepository getExpensesRepository() {
-    //      var expensesData = expensesRepository.findAll();
-    //     //  return expensesData;
-    // }
-    
+
+public Page<Expenses> getExpensesByUser(
+    Long userId,
+    int page,
+    int size
+) {
+    Pageable pageable = PageRequest.of(page, size);
+
+    return expensesRepository.findByUser_Id(userId, pageable);
+}
+
+public Page<Expenses> getExpensesByCategory(
+    UUID categoryId,
+    int page,
+    int size
+) {
+    Pageable pageable = PageRequest.of(page, size);
+
+    return expensesRepository.findByCategory_Id(categoryId, pageable);
+}
+
+public Page<Expenses> getExpensesByUserAndCategory(
+    Long userId,
+    UUID categoryId,
+    int page,
+    int size
+) {
+    Pageable pageable = PageRequest.of(page, size);
+
+    return expensesRepository.findByUser_IdAndCategory_Id(
+        userId,
+        categoryId,
+        pageable
+    );
+}
+
+public Expenses getExpenseById(Long id) {
+    return expensesRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Expense not found"));
+}
+
+public Expenses updateExpense(Long id, ExpensesRequest request) {
+    Expenses expenses = expensesRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+    User user = userRepository.findById(request.user_id())
+        .orElseThrow(() -> new RuntimeException("User not found"));
+
+    Category category = categoryRepository.findById(request.category_id())
+        .orElseThrow(() -> new RuntimeException("Category not found"));
+
+    expenses.setUser(user);
+    expenses.setCategory(category);
+    expenses.setAmount(request.amount());
+    expenses.setSpentOn(request.spent_on());
+    expenses.setNote(request.note());
+
+    return expensesRepository.save(expenses);
+}
+
+public void deleteExpense(Long id) {
+    Expenses expenses = expensesRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Expense not found"));
+
+    expensesRepository.delete(expenses);
+}
+
 }
