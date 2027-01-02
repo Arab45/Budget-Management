@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 
 
@@ -15,6 +16,7 @@ import Budget_Management.repository.CategoryRepository;
 import Budget_Management.repository.ExpensesRepository;
 import Budget_Management.repository.UserRepository;
 
+@Service
 public class ExpensesService {
     public final ExpensesRepository expensesRepository;
     public final UserRepository userRepository;
