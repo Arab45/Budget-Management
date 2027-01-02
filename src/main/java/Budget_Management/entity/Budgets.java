@@ -25,11 +25,11 @@ public class Budgets {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private User user_id;
+    private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
-    private Category category_id;
+    private Category category;
 
     @Column(name = "limit_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal limit_amount;
@@ -47,8 +47,10 @@ public class Budgets {
     }
 
     // constructor
-    public Budgets(User user_id, String source, BigDecimal limit_amount, LocalDate month, boolean rollover) {
-        this.user_id = user_id;
+    public Budgets(User user, Category category, String source, BigDecimal limit_amount, LocalDate month,
+            boolean rollover) {
+        this.user = user;
+        this.category = category;
         this.limit_amount = limit_amount;
         this.month = month;
         this.rollover = rollover;
@@ -64,11 +66,19 @@ public class Budgets {
     }
 
     public User getUser() {
-        return user_id;
+        return user;
     }
 
-    public void setUser(User user_id) {
-        this.user_id = user_id;
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     public BigDecimal getlimitAmount() {

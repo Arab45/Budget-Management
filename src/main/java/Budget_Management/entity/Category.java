@@ -23,7 +23,7 @@ public class Category {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private User user_id;
+    private User user;
 
     @Column(nullable = false, length = 50)
     private String name;
@@ -43,8 +43,8 @@ public class Category {
     public Category() {
     };
 
-    public Category(User user_id, String name) {
-        this.user_id = user_id;
+    public Category(User user, String name) {
+        this.user = user;
         this.name = name;
     }
 
@@ -59,11 +59,11 @@ public class Category {
     }
 
     public User getUser() {
-        return user_id;
+        return user;
     }
 
-    public void setUser(User user_id) {
-        this.user_id = user_id;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getName() {

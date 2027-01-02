@@ -20,7 +20,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
@@ -34,11 +33,11 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    // // Stores the authenticated security context in the user's HTTP session.
-    // @Bean
-    // public SecurityContextRepository securityContextRepository() {
-    //     return new HttpSessionSecurityContextRepository();
-    // }
+    // Stores the authenticated security context in the user's HTTP session.
+    @Bean
+    public SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
+    }
 
     // Defines which requests are public, protected, and how authentication is handled.
     @Bean

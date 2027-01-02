@@ -17,7 +17,7 @@ public class BudgetResponse {
 
     }
 
-    public UUID getid() {
+    public UUID getId() {
         return id;
     }
 
